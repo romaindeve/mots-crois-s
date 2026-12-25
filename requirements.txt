@@ -1,0 +1,2 @@
+streamlit==1.69.0
+anthropic==2.25.0
