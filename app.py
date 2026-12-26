@@ -51,14 +51,12 @@ def _initialiser() -> bool:
 
 def _cle_depuis_secrets() -> None:
     """Sur Streamlit Cloud, la clé peut venir de .streamlit/secrets.toml."""
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        return
     try:
-        cle = st.secrets.get("ANTHROPIC_API_KEY")
+        os.environ["ANTHROPIC_API_KEY"] = str(st.secrets.get("ANTHROPIC_API_KEY"))
     except Exception:  # pas de fichier secrets : on garde les autres sources du client
         return
-    if cle:
-        os.environ["ANTHROPIC_API_KEY"] = str(cle)
+    return
+
 
 
 _initialiser()
