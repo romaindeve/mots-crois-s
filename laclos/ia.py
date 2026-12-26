@@ -74,7 +74,7 @@ def ecrire_indices(reponse: str, sens: str, client: anthropic.Anthropic | None =
     try:
         rep = client.beta.messages.create(
             model=modele(),
-            max_tokens=4000,
+            max_tokens=100000,
             system=CONSIGNE,
             messages=[
                 {
